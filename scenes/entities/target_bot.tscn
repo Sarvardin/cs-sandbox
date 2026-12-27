@@ -1,0 +1,108 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/target_bot.gd" id="1_target_bot"]
+[ext_resource type="Script" path="res://scripts/entities/hitbox.gd" id="2_hitbox"]
+[ext_resource type="AudioStream" path="res://assets/audio/hit_body.wav" id="3_hit_body"]
+[ext_resource type="AudioStream" path="res://assets/audio/hit_headshot.wav" id="4_hit_headshot"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/X Bot.fbx" id="5_xbot"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/rifle aiming idle.fbx" id="6_anim_idle"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/hit reaction.fbx" id="7_anim_hit"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/Dying.fbx" id="8_anim_death"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/walking.fbx" id="9_anim_walk"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/rifle run.fbx" id="10_anim_run"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/strafe left.fbx" id="11_anim_strafe_l"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/strafe right.fbx" id="12_anim_strafe_r"]
+[ext_resource type="PackedScene" path="res://assets/characters/bot/firing rifle.fbx" id="13_anim_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/ak47_shoot.wav" id="14_sfx_shoot"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body_hitbox"]
+radius = 0.24
+height = 1.25
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head_hitbox"]
+radius = 0.15
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_physical"]
+radius = 0.32
+height = 1.75
+
+[sub_resource type="SphereMesh" id="SphereMesh_muzzle"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muzzle"]
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.32, 1)
+
+[node name="TargetBot" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 1
+floor_max_angle = 0.802851
+script = ExtResource("1_target_bot")
+respawn_time = 2.5
+anim_idle_scene = ExtResource("6_anim_idle")
+anim_walk_scene = ExtResource("9_anim_walk")
+anim_run_scene = ExtResource("10_anim_run")
+anim_strafe_left_scene = ExtResource("11_anim_strafe_l")
+anim_strafe_right_scene = ExtResource("12_anim_strafe_r")
+anim_shoot_scene = ExtResource("13_anim_shoot")
+anim_hit_scene = ExtResource("7_anim_hit")
+anim_death_scene = ExtResource("8_anim_death")
+sfx_hit_body = ExtResource("3_hit_body")
+sfx_hit_headshot = ExtResource("4_hit_headshot")
+sfx_shoot = ExtResource("14_sfx_shoot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_physical")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.8
+target_desired_distance = 1.0
+avoidance_enabled = false
+
+[node name="Model" parent="." instance=ExtResource("5_xbot")]
+
+[node name="BodyAttachment" type="BoneAttachment3D" parent="Model/Skeleton3D" index="2"]
+bone_name = "mixamorig_Spine2"
+bone_idx = 3
+
+[node name="BodyHitbox" type="Area3D" parent="Model/Skeleton3D/BodyAttachment" node_paths=PackedStringArray("target_bot")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_hitbox")
+damage_multiplier = 1.0
+is_headshot = false
+target_bot = NodePath("../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/BodyAttachment/BodyHitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+shape = SubResource("CapsuleShape3D_body_hitbox")
+
+[node name="HeadAttachment" type="BoneAttachment3D" parent="Model/Skeleton3D" index="3"]
+bone_name = "mixamorig_Head"
+bone_idx = 5
+
+[node name="HeadHitbox" type="Area3D" parent="Model/Skeleton3D/HeadAttachment" node_paths=PackedStringArray("target_bot")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_hitbox")
+damage_multiplier = 4.0
+is_headshot = true
+target_bot = NodePath("../../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Skeleton3D/HeadAttachment/HeadHitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.02)
+shape = SubResource("SphereShape3D_head_hitbox")
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("SphereMesh_muzzle")
+surface_material_override/0 = SubResource("StandardMaterial3D_muzzle")
+
+[node name="RespawnTimer" type="Timer" parent="."]
+wait_time = 2.5
+one_shot = true
+
+[editable path="Model"]

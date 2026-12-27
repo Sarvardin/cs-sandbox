@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_weapon_data"]
+[ext_resource type="AudioStream" path="res://assets/audio/usp_shoot.wav" id="2_sfx_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_out.wav" id="3_sfx_reload"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_in.wav" id="4_sfx_mag_in"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_bolt.wav" id="5_sfx_bolt"]
+[ext_resource type="AudioStream" path="res://assets/audio/equip.wav" id="6_sfx_equip"]
+[ext_resource type="AudioStream" path="res://assets/audio/empty_click.wav" id="7_sfx_empty"]
+[ext_resource type="PackedScene" path="res://assets/weapons/fps_pack/Fps Rig/FpsGlock.fbx" id="8_model"]
+[ext_resource type="PackedScene" path="res://assets/weapons/fps_pack/Rigged Glock/Glock19.fbx" id="9_drop"]
+[ext_resource type="Mesh" path="res://assets/weapons/fps_pack/9x19mm/9x19mm.obj" id="10_shell"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/glock18/albedo.png" id="11_albedo"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/glock18/normal.png" id="12_normal"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/glock18/roughness.png" id="13_rough"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/glock18/metallic.png" id="14_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usp"]
+albedo_texture = ExtResource("11_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("14_metal")
+roughness_texture = ExtResource("13_rough")
+normal_enabled = true
+normal_scale = 0.72
+normal_texture = ExtResource("12_normal")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_weapon_data")
+weapon_name = "Glock-18"
+slot_category = 1
+damage = 35.0
+heavy_damage = 35.0
+fire_rate = 5.88
+is_automatic = false
+mag_size = 12
+reserve_ammo = 24
+reload_time = 1.8
+recoil_pattern = Array[Vector2]([Vector2(0, 0.35), Vector2(0.06, 0.55), Vector2(-0.08, 0.62), Vector2(0.1, 0.68), Vector2(-0.14, 0.72), Vector2(0.16, 0.68), Vector2(-0.18, 0.65), Vector2(0.2, 0.65), Vector2(-0.22, 0.62), Vector2(0.18, 0.6), Vector2(-0.16, 0.6), Vector2(0.12, 0.58)])
+move_inaccuracy = 0.0045
+base_spread = 0.0008
+recoil_recovery_speed = 11.0
+armor_penetration = 0.47
+skin_material = SubResource("StandardMaterial3D_usp")
+price = 200
+kill_reward = 300
+can_scope = false
+is_melee = false
+is_grenade = false
+infinite_ammo = false
+raycast_range = 250.0
+move_speed_multiplier = 1.02
+model_scene = ExtResource("8_model")
+model_position_offset = Vector3(-0.18, 0.02, 0.04)
+model_rotation_offset = Vector3(0, 90, 0)
+model_scale = Vector3(0.045, 0.045, 0.045)
+override_skin = false
+muzzle_offset = Vector3(-0.014, 0.088, -0.208)
+drop_model_scene = ExtResource("9_drop")
+drop_model_scale = Vector3(0.1, 0.1, 0.1)
+eject_shells = true
+shell_mesh = ExtResource("10_shell")
+shell_scale = 0.075
+procedural_style = "pistol"
+is_pistol = true
+sfx_shoot = ExtResource("2_sfx_shoot")
+sfx_reload = ExtResource("3_sfx_reload")
+sfx_reload_mag_in = ExtResource("4_sfx_mag_in")
+sfx_reload_bolt = ExtResource("5_sfx_bolt")
+sfx_equip = ExtResource("6_sfx_equip")
+sfx_empty = ExtResource("7_sfx_empty")

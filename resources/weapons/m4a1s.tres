@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_weapon_data"]
+[ext_resource type="AudioStream" path="res://assets/audio/m4a1s_shoot.wav" id="2_sfx_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_out.wav" id="3_sfx_reload"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_in.wav" id="4_sfx_mag_in"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_bolt.wav" id="5_sfx_bolt"]
+[ext_resource type="AudioStream" path="res://assets/audio/equip.wav" id="6_sfx_equip"]
+[ext_resource type="AudioStream" path="res://assets/audio/empty_click.wav" id="7_sfx_empty"]
+[ext_resource type="Mesh" path="res://assets/weapons/fps_pack/7.62x39mm/7.62x39mm.obj" id="8_shell"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/m4a1s/albedo.png" id="9_albedo"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/m4a1s/normal.png" id="10_normal"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/m4a1s/roughness.png" id="11_rough"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/m4a1s/metallic.png" id="12_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4a1s"]
+albedo_texture = ExtResource("9_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("12_metal")
+roughness_texture = ExtResource("11_rough")
+normal_enabled = true
+normal_scale = 0.72
+normal_texture = ExtResource("10_normal")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_weapon_data")
+weapon_name = "M4A1-S"
+slot_category = 0
+damage = 34.0
+heavy_damage = 34.0
+fire_rate = 10.0
+is_automatic = true
+mag_size = 20
+reserve_ammo = 80
+reload_time = 2.1
+recoil_pattern = Array[Vector2]([Vector2(0, 0.3), Vector2(0.05, 0.72), Vector2(-0.08, 0.88), Vector2(0.1, 0.92), Vector2(-0.12, 0.85), Vector2(0.18, 0.75), Vector2(-0.22, 0.62), Vector2(0.4, 0.48), Vector2(0.7, 0.3), Vector2(0.55, 0.22), Vector2(-0.65, 0.18), Vector2(-0.95, 0.18), Vector2(-0.85, 0.15), Vector2(0.55, 0.15), Vector2(0.95, 0.18), Vector2(0.75, 0.14), Vector2(-0.65, 0.15), Vector2(-0.9, 0.16), Vector2(-0.5, 0.12), Vector2(0.45, 0.12)])
+move_inaccuracy = 0.0085
+base_spread = 0.0012
+recoil_recovery_speed = 9.5
+armor_penetration = 0.7
+skin_material = SubResource("StandardMaterial3D_m4a1s")
+price = 2900
+kill_reward = 300
+can_scope = false
+is_melee = false
+is_grenade = false
+infinite_ammo = false
+raycast_range = 250.0
+move_speed_multiplier = 1.0
+muzzle_offset = Vector3(0, 0.015, -0.58)
+eject_shells = true
+shell_mesh = ExtResource("8_shell")
+shell_scale = 0.08
+procedural_style = "m4a1s"
+is_pistol = false
+sfx_shoot = ExtResource("2_sfx_shoot")
+sfx_reload = ExtResource("3_sfx_reload")
+sfx_reload_mag_in = ExtResource("4_sfx_mag_in")
+sfx_reload_bolt = ExtResource("5_sfx_bolt")
+sfx_equip = ExtResource("6_sfx_equip")
+sfx_empty = ExtResource("7_sfx_empty")

@@ -1,0 +1,234 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/target_bot.tscn" id="2_target_bot"]
+[ext_resource type="Script" path="res://scripts/systems/game_manager.gd" id="3_game_mgr"]
+[ext_resource type="NavigationMesh" path="res://resources/navmesh_graybox.tres" id="4_navmesh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.32, 0.56, 0.86, 1)
+sky_horizon_color = Color(0.72, 0.82, 0.92, 1)
+ground_bottom_color = Color(0.18, 0.2, 0.23, 1)
+ground_horizon_color = Color(0.55, 0.6, 0.66, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="Shader" id="Shader_grid"]
+code = "shader_type spatial;
+
+uniform vec3 base_color : source_color = vec3(0.30, 0.32, 0.36);
+uniform vec3 line_color : source_color = vec3(0.48, 0.51, 0.56);
+uniform float major_step = 1.0;
+uniform float minor_step = 0.5;
+
+varying vec3 world_pos;
+varying vec3 world_normal;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+float grid_factor(vec2 uv, float step_size, float thickness) {
+	vec2 coord = uv / step_size;
+	vec2 grid = abs(fract(coord - 0.5) - 0.5) / max(fwidth(coord), vec2(0.0001));
+	float line = min(grid.x, grid.y);
+	return 1.0 - min(line / thickness, 1.0);
+}
+
+void fragment() {
+	vec3 an = abs(world_normal);
+	vec2 uv;
+	if (an.y > an.x && an.y > an.z) {
+		uv = world_pos.xz;
+	} else if (an.x > an.z) {
+		uv = world_pos.zy;
+	} else {
+		uv = world_pos.xy;
+	}
+	float major = grid_factor(uv, major_step, 1.5);
+	float minor = grid_factor(uv, minor_step, 0.9) * 0.35;
+	float g = clamp(max(major, minor), 0.0, 1.0);
+	ALBEDO = mix(base_color, line_color, g);
+	ROUGHNESS = 0.85;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_floor"]
+render_priority = 0
+shader = SubResource("Shader_grid")
+shader_parameter/base_color = Color(0.24, 0.26, 0.3, 1)
+shader_parameter/line_color = Color(0.42, 0.45, 0.51, 1)
+shader_parameter/major_step = 1.0
+shader_parameter/minor_step = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wall"]
+render_priority = 0
+shader = SubResource("Shader_grid")
+shader_parameter/base_color = Color(0.56, 0.58, 0.61, 1)
+shader_parameter/line_color = Color(0.72, 0.74, 0.77, 1)
+shader_parameter/major_step = 1.0
+shader_parameter/minor_step = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_box"]
+render_priority = 0
+shader = SubResource("Shader_grid")
+shader_parameter/base_color = Color(0.74, 0.44, 0.16, 1)
+shader_parameter/line_color = Color(0.92, 0.62, 0.28, 1)
+shader_parameter/major_step = 1.0
+shader_parameter/minor_step = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crouch_box"]
+render_priority = 0
+shader = SubResource("Shader_grid")
+shader_parameter/base_color = Color(0.68, 0.26, 0.18, 1)
+shader_parameter/line_color = Color(0.92, 0.44, 0.32, 1)
+shader_parameter/major_step = 1.0
+shader_parameter/minor_step = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bombsite"]
+albedo_color = Color(0.86, 0.22, 0.16, 1)
+roughness = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bombsite"]
+size = Vector3(5, 3, 5)
+
+[node name="TestGraybox" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, -0.393797, 0.354596, 0, 0.669131, 0.743145, -0.529919, -0.630222, 0.567455, 0, 12, 0)
+shadow_enabled = true
+directional_shadow_mode = 2
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("4_navmesh")
+
+[node name="MapGeometry" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="Floor" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(40, 1, 40)
+material = SubResource("ShaderMaterial_floor")
+
+[node name="PerimeterNorth" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -20.5)
+use_collision = true
+size = Vector3(42, 3.5, 1)
+material = SubResource("ShaderMaterial_wall")
+
+[node name="PerimeterSouth" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 20.5)
+use_collision = true
+size = Vector3(42, 3.5, 1)
+material = SubResource("ShaderMaterial_wall")
+
+[node name="PerimeterWest" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 1.75, 0)
+use_collision = true
+size = Vector3(1, 3.5, 40)
+material = SubResource("ShaderMaterial_wall")
+
+[node name="PerimeterEast" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 1.75, 0)
+use_collision = true
+size = Vector3(1, 3.5, 40)
+material = SubResource("ShaderMaterial_wall")
+
+[node name="SprayWall" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.25, -3.5)
+use_collision = true
+size = Vector3(9, 4.5, 0.8)
+material = SubResource("ShaderMaterial_wall")
+
+[node name="BoxLow" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.275, 4.5)
+use_collision = true
+size = Vector3(1.6, 0.55, 1.6)
+material = SubResource("ShaderMaterial_box")
+
+[node name="BoxNormalJump" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.425, 4.5)
+use_collision = true
+size = Vector3(1.6, 0.85, 1.6)
+material = SubResource("ShaderMaterial_box")
+
+[node name="BoxCrouchJump" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0.625, 4.5)
+use_collision = true
+size = Vector3(1.6, 1.25, 1.6)
+material = SubResource("ShaderMaterial_crouch_box")
+
+[node name="Ramp" type="CSGPolygon3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3.5)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 4.5, 0, 4.5, 1.6)
+depth = 2.6
+material = SubResource("ShaderMaterial_box")
+
+[node name="ElevatedPlatform" type="CSGBox3D" parent="NavigationRegion3D/MapGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0.8, -4.8)
+use_collision = true
+size = Vector3(4, 1.6, 2.6)
+material = SubResource("ShaderMaterial_box")
+
+[node name="BombsiteA" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -9.5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="BombsiteMarker" type="CSGBox3D" parent="BombsiteA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+size = Vector3(5, 0.02, 5)
+material = SubResource("StandardMaterial3D_bombsite")
+
+[node name="SiteLabel" type="Label3D" parent="BombsiteA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+billboard = 1
+modulate = Color(1, 0.85, 0.35, 1)
+text = "BOMBSITE A"
+font_size = 72
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BombsiteA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_bombsite")
+
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="TargetBotClose" parent="Targets" instance=ExtResource("2_target_bot")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.2, 0, -1.5)
+bot_display_name = "Bot Alpha"
+patrol_points = Array[Vector3]([Vector3(2.2, 0, -1.5), Vector3(-1.5, 0, -1.5), Vector3(3.8, 0, -3.5)])
+
+[node name="TargetBotMid" parent="Targets" instance=ExtResource("2_target_bot")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 4.5, 0, -7.5)
+bot_display_name = "Bot Bravo"
+patrol_points = Array[Vector3]([Vector3(4.5, 0, -7.5), Vector3(1, 0, -10.5), Vector3(4.5, 0, -12)])
+
+[node name="TargetBotElevated" parent="Targets" instance=ExtResource("2_target_bot")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 12.5, 1.6, -4.8)
+bot_display_name = "Bot Charlie"
+patrol_points = Array[Vector3]([Vector3(12.5, 1.6, -4.8), Vector3(11.2, 1.6, -4.8), Vector3(13.5, 1.6, -4.8)])
+
+[node name="TargetBotLong" parent="Targets" instance=ExtResource("2_target_bot")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -9.5, 0, -12.5)
+bot_display_name = "Bot Delta"
+patrol_points = Array[Vector3]([Vector3(-9.5, 0, -12.5), Vector3(-1, 0, -14.5), Vector3(-6.5, 0, -9.5)])
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10)
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("nav_region", "bombsite_area")]
+script = ExtResource("3_game_mgr")
+nav_region = NodePath("../NavigationRegion3D")
+bombsite_area = NodePath("../BombsiteA")

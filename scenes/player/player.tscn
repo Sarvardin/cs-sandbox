@@ -1,0 +1,788 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/fps_controller.gd" id="1_fps"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_manager.gd" id="2_weapon_mgr"]
+[ext_resource type="Resource" path="res://resources/weapons/ak47.tres" id="3_ak47"]
+[ext_resource type="Resource" path="res://resources/weapons/usp.tres" id="4_usp"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_animator.gd" id="6_animator"]
+[ext_resource type="AudioStream" path="res://assets/audio/footstep.wav" id="7_footstep"]
+[ext_resource type="Resource" path="res://resources/weapons/knife.tres" id="8_knife"]
+[ext_resource type="Resource" path="res://resources/weapons/flashbang.tres" id="9_flash"]
+[ext_resource type="Resource" path="res://resources/weapons/smoke_grenade.tres" id="10_smoke"]
+[ext_resource type="Resource" path="res://resources/weapons/he_grenade.tres" id="11_he"]
+[ext_resource type="Script" path="res://scripts/systems/economy_manager.gd" id="12_economy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/buy_menu.tscn" id="13_buy_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/skin_menu.tscn" id="14_skin_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/scoreboard.tscn" id="15_scoreboard"]
+[ext_resource type="Theme" path="res://resources/ui/pro_tactical_theme.tres" id="16_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="17_pause_menu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(0.068, 0.088, 0.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_barrel"]
+top_radius = 0.015
+bottom_radius = 0.018
+height = 0.36
+
+[sub_resource type="BoxMesh" id="BoxMesh_grip"]
+size = Vector3(0.048, 0.12, 0.058)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mag"]
+size = Vector3(0.042, 0.16, 0.068)
+
+[sub_resource type="SphereMesh" id="SphereMesh_muzzle"]
+radius = 0.045
+height = 0.09
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muzzle"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.35, 1)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_fps")
+sfx_footstep = ExtResource("7_footstep")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 85.0
+near = 0.05
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -250)
+collision_mask = 5
+collide_with_areas = true
+
+[node name="Viewmodel" type="Node3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.22, -0.42)
+
+[node name="ViewmodelPivot" type="Node3D" parent="Head/Camera3D/Viewmodel"]
+
+[node name="ProceduralFallback" type="Node3D" parent="Head/Camera3D/Viewmodel/ViewmodelPivot"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Head/Camera3D/Viewmodel/ViewmodelPivot/ProceduralFallback"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_body")
+
+[node name="BarrelMesh" type="MeshInstance3D" parent="Head/Camera3D/Viewmodel/ViewmodelPivot/ProceduralFallback"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.015, -0.28)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_barrel")
+
+[node name="GripMesh" type="MeshInstance3D" parent="Head/Camera3D/Viewmodel/ViewmodelPivot/ProceduralFallback"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, -0.075, 0.12)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_grip")
+
+[node name="MagMesh" type="MeshInstance3D" parent="Head/Camera3D/Viewmodel/ViewmodelPivot/ProceduralFallback"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, -0.1, -0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_mag")
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="Head/Camera3D/Viewmodel/ViewmodelPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.48)
+visible = false
+cast_shadow = 0
+mesh = SubResource("SphereMesh_muzzle")
+surface_material_override/0 = SubResource("StandardMaterial3D_muzzle")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/Camera3D/Viewmodel/ViewmodelPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.48)
+visible = false
+light_color = Color(1, 0.72, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.5
+
+[node name="EconomyManager" type="Node" parent="."]
+script = ExtResource("12_economy")
+
+[node name="WeaponManager" type="Node" parent="." node_paths=PackedStringArray("player", "camera", "raycast", "viewmodel", "animator", "hud")]
+script = ExtResource("2_weapon_mgr")
+weapons = Array[Resource]([ExtResource("3_ak47"), ExtResource("4_usp"), ExtResource("8_knife")])
+starting_grenades = Array[Resource]([ExtResource("9_flash"), ExtResource("10_smoke"), ExtResource("11_he")])
+player = NodePath("..")
+camera = NodePath("../Head/Camera3D")
+raycast = NodePath("../Head/Camera3D/RayCast3D")
+viewmodel = NodePath("../Head/Camera3D/Viewmodel")
+animator = NodePath("WeaponAnimator")
+hud = NodePath("../HUD")
+
+[node name="WeaponAnimator" type="Node" parent="WeaponManager" node_paths=PackedStringArray("viewmodel_pivot", "muzzle_flash", "muzzle_light")]
+script = ExtResource("6_animator")
+viewmodel_pivot = NodePath("../../Head/Camera3D/Viewmodel/ViewmodelPivot")
+muzzle_flash = NodePath("../../Head/Camera3D/Viewmodel/ViewmodelPivot/MuzzleFlash")
+muzzle_light = NodePath("../../Head/Camera3D/Viewmodel/ViewmodelPivot/MuzzleLight")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("5_hud")
+
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("16_theme")
+
+[node name="ScopeOverlay" type="Control" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftMask" type="ColorRect" parent="HUD/Root/ScopeOverlay"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 280.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.98)
+
+[node name="RightMask" type="ColorRect" parent="HUD/Root/ScopeOverlay"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.98)
+
+[node name="TopMask" type="ColorRect" parent="HUD/Root/ScopeOverlay"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 30.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.98)
+
+[node name="BottomMask" type="ColorRect" parent="HUD/Root/ScopeOverlay"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.98)
+
+[node name="HorizLine" type="ColorRect" parent="HUD/Root/ScopeOverlay"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.95)
+
+[node name="VertLine" type="ColorRect" parent="HUD/Root/ScopeOverlay"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.95)
+
+[node name="CenterDot" type="ColorRect" parent="HUD/Root/ScopeOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.15, 0.15, 1)
+
+[node name="CrosshairRoot" type="Control" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLine" type="ColorRect" parent="HUD/Root/CrosshairRoot"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -14.0
+offset_right = 1.0
+offset_bottom = -4.0
+mouse_filter = 2
+
+[node name="BottomLine" type="ColorRect" parent="HUD/Root/CrosshairRoot"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 4.0
+offset_right = 1.0
+offset_bottom = 14.0
+mouse_filter = 2
+
+[node name="LeftLine" type="ColorRect" parent="HUD/Root/CrosshairRoot"]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -1.0
+offset_right = -4.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="RightLine" type="ColorRect" parent="HUD/Root/CrosshairRoot"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 14.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="HitmarkerRoot" type="Control" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DamageIndicators" type="Control" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Top" type="ColorRect" parent="HUD/Root/DamageIndicators"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 26.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.95, 0.12, 0.12, 0)
+
+[node name="Bottom" type="ColorRect" parent="HUD/Root/DamageIndicators"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.95, 0.12, 0.12, 0)
+
+[node name="Left" type="ColorRect" parent="HUD/Root/DamageIndicators"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 26.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.12, 0.12, 0)
+
+[node name="Right" type="ColorRect" parent="HUD/Root/DamageIndicators"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -26.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.12, 0.12, 0)
+
+[node name="TopBar" type="CenterContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 12.0
+offset_bottom = 58.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/Root/TopBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/TopBar/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="HBox" type="HBoxContainer" parent="HUD/Root/TopBar/Panel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="CTBadge" type="PanelContainer" parent="HUD/Root/TopBar/Panel/Margin/HBox"]
+custom_minimum_size = Vector2(44, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CTScore" type="Label" parent="HUD/Root/TopBar/Panel/Margin/HBox/CTBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HUD/Root/TopBar/Panel/Margin/HBox"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "1:55"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TBadge" type="PanelContainer" parent="HUD/Root/TopBar/Panel/Margin/HBox"]
+custom_minimum_size = Vector2(44, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TScore" type="Label" parent="HUD/Root/TopBar/Panel/Margin/HBox/TBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoundBanner" type="PanelContainer" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 68.0
+offset_right = 220.0
+offset_bottom = 148.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/RoundBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/RoundBanner/Margin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="HUD/Root/RoundBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+text = "CT WIN"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HUD/Root/RoundBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "All Terrorists eliminated"
+horizontal_alignment = 1
+
+[node name="C4ProgressBox" type="VBoxContainer" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -170.0
+offset_right = 150.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="HUD/Root/C4ProgressBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+text = "PLANTING C4..."
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="HUD/Root/C4ProgressBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="PromptPanel" type="PanelContainer" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -134.0
+offset_right = 190.0
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PromptLabel" type="Label" parent="HUD/Root/PromptPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "[E] Interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HelpArea" type="VBoxContainer" parent="HUD/Root"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 340.0
+offset_bottom = 220.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HelpPill" type="PanelContainer" parent="HUD/Root/HelpArea"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/HelpArea/HelpPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="HUD/Root/HelpArea/HelpPill/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "[H] УПРАВЛЕНИЕ"
+
+[node name="HelpPanel" type="PanelContainer" parent="HUD/Root/HelpArea"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/HelpArea/HelpPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="HUD/Root/HelpArea/HelpPanel/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 12
+text = "WASD — Движение   Shift — Тихий шаг   Ctrl — Присед
+1-4 — Слоты оружия / Гранаты   LMB / RMB — Атака / Зум
+R — Перезарядка   F — Осмотр   G — Сброс   E — Плент/Подбор
+B — Магазин   K — Скины   Tab — Счёт   Esc — Пауза"
+
+[node name="MouseHintLabel" type="Label" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 56.0
+offset_right = 210.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Mouse unlocked — Click to resume (ESC)"
+horizontal_alignment = 1
+
+[node name="TopRightBox" type="VBoxContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 340.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="KillfeedBox" type="VBoxContainer" parent="HUD/Root/TopRightBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DamageLogBox" type="VBoxContainer" parent="HUD/Root/TopRightBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BottomBar" type="MarginContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -168.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="HBox" type="HBoxContainer" parent="HUD/Root/BottomBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LeftPanel" type="PanelContainer" parent="HUD/Root/BottomBar/HBox"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/BottomBar/HBox/LeftPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HPRow" type="HBoxContainer" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="PlusIcon" type="Label" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin/VBox/HPRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "✚"
+vertical_alignment = 1
+
+[node name="HPLabel" type="Label" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin/VBox/HPRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "100"
+
+[node name="HPBar" type="ProgressBar" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="ArmorRow" type="HBoxContainer" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ArmorLabel" type="Label" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin/VBox/ArmorRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "🛡 0"
+
+[node name="HelmetBadge" type="Label" parent="HUD/Root/BottomBar/HBox/LeftPanel/Margin/VBox/ArmorRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "+ HELMET"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="HUD/Root/BottomBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightCol" type="VBoxContainer" parent="HUD/Root/BottomBar/HBox"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="MoneyRow" type="HBoxContainer" parent="HUD/Root/BottomBar/HBox/RightCol"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="RewardAnchor" type="Control" parent="HUD/Root/BottomBar/HBox/RightCol/MoneyRow"]
+custom_minimum_size = Vector2(90, 22)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MoneyPanel" type="PanelContainer" parent="HUD/Root/BottomBar/HBox/RightCol/MoneyRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MoneyLabel" type="Label" parent="HUD/Root/BottomBar/HBox/RightCol/MoneyRow/MoneyPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.91, 0.51, 1)
+theme_override_font_sizes/font_size = 20
+text = "$16,000"
+horizontal_alignment = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="HUD/Root/BottomBar/HBox/RightCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="SlotStrip" type="VBoxContainer" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 2
+
+[node name="AmmoPanel" type="PanelContainer" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow"]
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="WeaponLabel" type="Label" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "AK-47"
+horizontal_alignment = 2
+
+[node name="AmmoRow" type="HBoxContainer" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="AmmoLabel" type="Label" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel/Margin/VBox/AmmoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "30"
+horizontal_alignment = 2
+
+[node name="ReserveLabel" type="Label" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel/Margin/VBox/AmmoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "|  90"
+vertical_alignment = 2
+
+[node name="GrenadeLabel" type="Label" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 11
+text = "4  F:1  S:1  HE:1"
+horizontal_alignment = 2
+
+[node name="ReloadLabel" type="Label" parent="HUD/Root/BottomBar/HBox/RightCol/BottomRow/AmmoPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.68, 0.26, 1)
+theme_override_font_sizes/font_size = 12
+text = "ПЕРЕЗАРЯДКА..."
+horizontal_alignment = 2
+
+[node name="FlashOverlay" type="ColorRect" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="BuyMenu" parent="." instance=ExtResource("13_buy_menu")]
+
+[node name="SkinMenu" parent="." instance=ExtResource("14_skin_menu")]
+
+[node name="Scoreboard" parent="." instance=ExtResource("15_scoreboard")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("17_pause_menu")]

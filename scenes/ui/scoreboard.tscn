@@ -1,0 +1,153 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/pro_tactical_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/scoreboard.gd" id="2_scoreboard"]
+
+[node name="Scoreboard" type="CanvasLayer"]
+layer = 9
+script = ExtResource("2_scoreboard")
+
+[node name="PanelRoot" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+color = Color(0.03, 0.04, 0.06, 0.56)
+
+[node name="Center" type="CenterContainer" parent="PanelRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Window" type="PanelContainer" parent="PanelRoot/Center"]
+custom_minimum_size = Vector2(720, 340)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="PanelRoot/Center/Window"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TopTitleRow" type="HBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/TopTitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "ТАБЛИЦА СЧЁТА"
+
+[node name="Sub" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/TopTitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "CS2 SANDBOX MATCH"
+vertical_alignment = 1
+
+[node name="ColumnsHeader" type="HBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameH" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/ColumnsHeader"]
+custom_minimum_size = Vector2(242, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "  ИГРОК"
+
+[node name="KH" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/ColumnsHeader"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "K"
+horizontal_alignment = 1
+
+[node name="DH" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/ColumnsHeader"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "D"
+horizontal_alignment = 1
+
+[node name="AH" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/ColumnsHeader"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "A"
+horizontal_alignment = 1
+
+[node name="MoneyH" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/ColumnsHeader"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "$"
+horizontal_alignment = 2
+
+[node name="StatH" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/ColumnsHeader"]
+custom_minimum_size = Vector2(98, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "СТАТУС  "
+horizontal_alignment = 2
+
+[node name="CTHeader" type="PanelContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="PanelRoot/Center/Window/Margin/VBox/CTHeader"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="CTLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/CTHeader/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "COUNTER-TERRORISTS"
+
+[node name="CTRows" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="THeader" type="PanelContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="PanelRoot/Center/Window/Margin/VBox/THeader"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/THeader/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.68, 0.26, 1)
+theme_override_font_sizes/font_size = 12
+text = "TERRORISTS"
+
+[node name="TRows" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4

@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/c4_bomb.gd" id="1_c4"]
+[ext_resource type="PackedScene" path="res://assets/weapons/fps_pack/C4/C4.fbx" id="2_c4_model"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_led"]
+radius = 0.025
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led"]
+shading_mode = 0
+albedo_color = Color(1, 0.15, 0.12, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_defuse"]
+radius = 2.4
+
+[node name="C4Bomb" type="Node3D"]
+script = ExtResource("1_c4")
+
+[node name="Model" parent="." instance=ExtResource("2_c4_model")]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.42, 0, 0, 0)
+
+[node name="LedMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("SphereMesh_led")
+surface_material_override/0 = SubResource("StandardMaterial3D_led")
+
+[node name="LedLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+light_color = Color(1, 0.18, 0.14, 1)
+light_energy = 2.2
+omni_range = 3.5
+
+[node name="BeepPlayer" type="AudioStreamPlayer3D" parent="."]
+unit_size = 12.0
+max_db = 3.0
+
+[node name="DefuseArea" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DefuseArea"]
+shape = SubResource("SphereShape3D_defuse")

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_weapon_data"]
+[ext_resource type="AudioStream" path="res://assets/audio/equip.wav" id="2_sfx_equip"]
+[ext_resource type="PackedScene" path="res://assets/weapons/fps_pack/Grenade/Grenade.fbx" id="3_model"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+albedo_color = Color(0.84, 0.88, 0.96, 1)
+metallic = 0.4
+roughness = 0.35
+
+[resource]
+script = ExtResource("1_weapon_data")
+weapon_name = "Flashbang"
+slot_category = 3
+damage = 0.0
+heavy_damage = 0.0
+fire_rate = 1.5
+is_automatic = false
+mag_size = 1
+reserve_ammo = 0
+reload_time = 0.0
+recoil_pattern = Array[Vector2]([])
+move_inaccuracy = 0.0
+base_spread = 0.0
+armor_penetration = 0.0
+skin_material = SubResource("StandardMaterial3D_flash")
+price = 200
+kill_reward = 0
+is_melee = false
+is_grenade = true
+grenade_kind = 0
+infinite_ammo = false
+raycast_range = 10.0
+move_speed_multiplier = 1.08
+model_scene = ExtResource("3_model")
+model_position_offset = Vector3(-0.04, -0.04, -0.05)
+model_rotation_offset = Vector3(-12, 25, 8)
+model_scale = Vector3(0.11, 0.11, 0.11)
+override_skin = true
+eject_shells = false
+procedural_style = "grenade"
+sfx_equip = ExtResource("2_sfx_equip")

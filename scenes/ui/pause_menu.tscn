@@ -1,0 +1,155 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/pro_tactical_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="2_script"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainCard" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/MainCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/MainCard/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "ПАУЗА // МЕНЮ"
+
+[node name="TagLabel" type="Label" parent="CenterContainer/MainCard/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "CS2 SANDBOX"
+vertical_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="CenterContainer/MainCard/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "ПРОДОЛЖИТЬ ИГРУ [ESC]"
+
+[node name="SettingsPanel" type="PanelContainer" parent="CenterContainer/MainCard/VBox"]
+layout_mode = 2
+
+[node name="SettingsVBox" type="VBoxContainer" parent="CenterContainer/MainCard/VBox/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SectionTitle" type="Label" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.70, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "НАСТРОЙКИ УПРАВЛЕНИЯ И ПРИЦЕЛА"
+
+[node name="SensHeader" type="HBoxContainer" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="SensTitle" type="Label" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox/SensHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Чувствительность мыши"
+
+[node name="SensValueLabel" type="Label" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox/SensHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "1.00x"
+
+[node name="SensRow" type="HBoxContainer" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="SensSlider" type="HSlider" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox/SensRow"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0005
+max_value = 0.006
+step = 0.0001
+value = 0.0022
+
+[node name="SizeHeader" type="HBoxContainer" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="SizeTitle" type="Label" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox/SizeHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Размер линий прицела"
+
+[node name="SizeValueLabel" type="Label" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox/SizeHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "10 px"
+
+[node name="SizeRow" type="HBoxContainer" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="SizeSlider" type="HSlider" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox/SizeRow"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 5.0
+max_value = 18.0
+step = 1.0
+value = 10.0
+
+[node name="ColorTitle" type="Label" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Цвет прицела"
+
+[node name="ColorRow" type="HBoxContainer" parent="CenterContainer/MainCard/VBox/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ActionsRow" type="HBoxContainer" parent="CenterContainer/MainCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RestartBtn" type="Button" parent="CenterContainer/MainCard/VBox/ActionsRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "ПЕРЕЗАПУСТИТЬ РАУНД"
+
+[node name="QuitBtn" type="Button" parent="CenterContainer/MainCard/VBox/ActionsRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "ВЫХОД"

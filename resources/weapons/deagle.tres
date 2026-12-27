@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_weapon_data"]
+[ext_resource type="AudioStream" path="res://assets/audio/deagle_shoot.wav" id="2_sfx_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_out.wav" id="3_sfx_reload"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_in.wav" id="4_sfx_mag_in"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_bolt.wav" id="5_sfx_bolt"]
+[ext_resource type="AudioStream" path="res://assets/audio/equip.wav" id="6_sfx_equip"]
+[ext_resource type="AudioStream" path="res://assets/audio/empty_click.wav" id="7_sfx_empty"]
+[ext_resource type="Mesh" path="res://assets/weapons/fps_pack/9x19mm/9x19mm.obj" id="8_shell"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/deagle/albedo.png" id="9_albedo"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/deagle/normal.png" id="10_normal"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/deagle/roughness.png" id="11_rough"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/deagle/metallic.png" id="12_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_deagle"]
+albedo_texture = ExtResource("9_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("12_metal")
+roughness_texture = ExtResource("11_rough")
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("10_normal")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_weapon_data")
+weapon_name = "Desert Eagle"
+slot_category = 1
+damage = 58.0
+heavy_damage = 58.0
+fire_rate = 4.2
+is_automatic = false
+mag_size = 7
+reserve_ammo = 35
+reload_time = 2.0
+recoil_pattern = Array[Vector2]([Vector2(0, 1.9), Vector2(0.25, 2.4), Vector2(-0.3, 2.6), Vector2(0.35, 2.8), Vector2(-0.4, 2.9), Vector2(0.45, 3.0), Vector2(-0.35, 3.1)])
+move_inaccuracy = 0.011
+base_spread = 0.0011
+recoil_recovery_speed = 6.5
+armor_penetration = 0.932
+skin_material = SubResource("StandardMaterial3D_deagle")
+price = 700
+kill_reward = 300
+can_scope = false
+is_melee = false
+is_grenade = false
+infinite_ammo = false
+raycast_range = 250.0
+move_speed_multiplier = 0.98
+muzzle_offset = Vector3(0, 0.02, -0.32)
+eject_shells = true
+shell_mesh = ExtResource("8_shell")
+shell_scale = 0.09
+procedural_style = "deagle"
+is_pistol = true
+sfx_shoot = ExtResource("2_sfx_shoot")
+sfx_reload = ExtResource("3_sfx_reload")
+sfx_reload_mag_in = ExtResource("4_sfx_mag_in")
+sfx_reload_bolt = ExtResource("5_sfx_bolt")
+sfx_equip = ExtResource("6_sfx_equip")
+sfx_empty = ExtResource("7_sfx_empty")

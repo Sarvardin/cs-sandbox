@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cm670k325o1ib"
+path="res://.godot/imported/7.62x39mm.obj-d5e4d38e822becc1fd772795b4b5c050.mesh"
+
+[deps]
+
+files=["res://.godot/imported/7.62x39mm.obj-d5e4d38e822becc1fd772795b4b5c050.mesh"]
+
+source_file="res://assets/weapons/fps_pack/7.62x39mm/7.62x39mm.obj"
+dest_files=["res://.godot/imported/7.62x39mm.obj-d5e4d38e822becc1fd772795b4b5c050.mesh", "res://.godot/imported/7.62x39mm.obj-d5e4d38e822becc1fd772795b4b5c050.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

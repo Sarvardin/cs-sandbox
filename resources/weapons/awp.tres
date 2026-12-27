@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_weapon_data"]
+[ext_resource type="AudioStream" path="res://assets/audio/awp_shoot.wav" id="2_sfx_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_out.wav" id="3_sfx_reload"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_in.wav" id="4_sfx_mag_in"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_bolt.wav" id="5_sfx_bolt"]
+[ext_resource type="AudioStream" path="res://assets/audio/equip.wav" id="6_sfx_equip"]
+[ext_resource type="AudioStream" path="res://assets/audio/empty_click.wav" id="7_sfx_empty"]
+[ext_resource type="AudioStream" path="res://assets/audio/awp_bolt.wav" id="8_sfx_awp_bolt"]
+[ext_resource type="AudioStream" path="res://assets/audio/scope_zoom.wav" id="9_sfx_scope"]
+[ext_resource type="Mesh" path="res://assets/weapons/fps_pack/7.62x39mm/7.62x39mm.obj" id="10_shell"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/awp/albedo.png" id="11_albedo"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/awp/normal.png" id="12_normal"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/awp/roughness.png" id="13_rough"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/awp/metallic.png" id="14_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_awp"]
+albedo_texture = ExtResource("11_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("14_metal")
+roughness_texture = ExtResource("13_rough")
+normal_enabled = true
+normal_scale = 0.75
+normal_texture = ExtResource("12_normal")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_weapon_data")
+weapon_name = "AWP"
+slot_category = 0
+damage = 115.0
+heavy_damage = 115.0
+fire_rate = 0.69
+is_automatic = false
+mag_size = 5
+reserve_ammo = 30
+reload_time = 3.2
+recoil_pattern = Array[Vector2]([Vector2(0, 3.2), Vector2(0.2, 3.4), Vector2(-0.2, 3.4), Vector2(0.1, 3.5), Vector2(-0.1, 3.5)])
+move_inaccuracy = 0.025
+base_spread = 0.0002
+recoil_recovery_speed = 6.0
+armor_penetration = 0.975
+skin_material = SubResource("StandardMaterial3D_awp")
+price = 4750
+kill_reward = 100
+can_scope = true
+scope_fov_1 = 40.0
+scope_fov_2 = 15.0
+unscoped_spread = 0.065
+bolt_action_delay = 1.15
+is_melee = false
+is_grenade = false
+infinite_ammo = false
+raycast_range = 250.0
+move_speed_multiplier = 0.88
+muzzle_offset = Vector3(0, 0.02, -0.68)
+eject_shells = true
+shell_mesh = ExtResource("10_shell")
+shell_scale = 0.11
+procedural_style = "awp"
+is_pistol = false
+sfx_shoot = ExtResource("2_sfx_shoot")
+sfx_reload = ExtResource("3_sfx_reload")
+sfx_reload_mag_in = ExtResource("4_sfx_mag_in")
+sfx_reload_bolt = ExtResource("5_sfx_bolt")
+sfx_equip = ExtResource("6_sfx_equip")
+sfx_empty = ExtResource("7_sfx_empty")
+sfx_bolt = ExtResource("8_sfx_awp_bolt")
+sfx_scope = ExtResource("9_sfx_scope")

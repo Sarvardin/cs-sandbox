@@ -1,0 +1,10 @@
+# Godot's generated imports, editor state and exports
+/.godot/
+/build/
+/export_credentials.cfg
+
+# Local tooling and generated reports
+/.agents/
+/graphify-out/
+__pycache__/
+*.pyc

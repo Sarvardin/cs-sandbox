@@ -1,0 +1,194 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/pro_tactical_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/buy_menu.gd" id="2_buy_menu"]
+[ext_resource type="Resource" path="res://resources/weapons/usp.tres" id="3_glock"]
+[ext_resource type="Resource" path="res://resources/weapons/deagle.tres" id="4_deagle"]
+[ext_resource type="Resource" path="res://resources/weapons/ak47.tres" id="5_ak47"]
+[ext_resource type="Resource" path="res://resources/weapons/m4a1s.tres" id="6_m4a1s"]
+[ext_resource type="Resource" path="res://resources/weapons/awp.tres" id="7_awp"]
+[ext_resource type="Resource" path="res://resources/weapons/flashbang.tres" id="8_flash"]
+[ext_resource type="Resource" path="res://resources/weapons/smoke_grenade.tres" id="9_smoke"]
+[ext_resource type="Resource" path="res://resources/weapons/he_grenade.tres" id="10_he"]
+
+[node name="BuyMenu" type="CanvasLayer"]
+layer = 10
+script = ExtResource("2_buy_menu")
+pistol_items = Array[Resource]([ExtResource("3_glock"), ExtResource("4_deagle")])
+rifle_items = Array[Resource]([ExtResource("5_ak47"), ExtResource("6_m4a1s"), ExtResource("7_awp")])
+grenade_items = Array[Resource]([ExtResource("8_flash"), ExtResource("9_smoke"), ExtResource("10_he")])
+
+[node name="PanelRoot" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+color = Color(0.03, 0.04, 0.06, 0.74)
+
+[node name="Center" type="CenterContainer" parent="PanelRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="PanelContainer" parent="PanelRoot/Center"]
+custom_minimum_size = Vector2(980, 520)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="PanelRoot/Center/Window"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TabBar" type="HBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShopTabBtn" type="Button" parent="PanelRoot/Center/Window/Margin/VBox/Header/TabBar"]
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "МАГАЗИН [B]"
+
+[node name="SkinsTabBtn" type="Button" parent="PanelRoot/Center/Window/Margin/VBox/Header/TabBar"]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "СКИНЫ [K]"
+
+[node name="Spacer" type="Control" parent="PanelRoot/Center/Window/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ArmorStatusLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "БЕЗ БРОНИ"
+vertical_alignment = 1
+
+[node name="ModeButton" type="Button" parent="PanelRoot/Center/Window/Margin/VBox/Header"]
+custom_minimum_size = Vector2(190, 34)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "РЕЖИМ: $16000 SANDBOX"
+
+[node name="BalanceLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.91, 0.51, 1)
+theme_override_font_sizes/font_size = 24
+text = "$16000"
+vertical_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PistolsCol" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CatLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/Columns/PistolsCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "ПИСТОЛЕТЫ"
+
+[node name="Items" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns/PistolsCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RiflesCol" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CatLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/Columns/RiflesCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.68, 0.26, 1)
+theme_override_font_sizes/font_size = 13
+text = "ВИНТОВКИ"
+
+[node name="Items" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns/RiflesCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GearCol" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CatLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/Columns/GearCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.91, 0.51, 1)
+theme_override_font_sizes/font_size = 13
+text = "СНАРЯЖЕНИЕ"
+
+[node name="Items" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns/GearCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GrenadesCol" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CatLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/Columns/GrenadesCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.42, 0.42, 1)
+theme_override_font_sizes/font_size = 13
+text = "ГРАНАТЫ"
+
+[node name="Items" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox/Columns/GrenadesCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkinsView" type="VBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="SkinsHeaderLabel" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/SkinsView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.76, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "ВЫБЕРИТЕ СКИН ДЛЯ ОРУЖИЯ"
+
+[node name="SkinsGrid" type="GridContainer" parent="PanelRoot/Center/Window/Margin/VBox/SkinsView"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="Footer" type="HBoxContainer" parent="PanelRoot/Center/Window/Margin/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="Hint" type="Label" parent="PanelRoot/Center/Window/Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.64, 0.70, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "[B] Магазин  ·  [K] Скины  ·  [ESC] Закрыть"
+
+[node name="CloseButton" type="Button" parent="PanelRoot/Center/Window/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+text = "ЗАКРЫТЬ"

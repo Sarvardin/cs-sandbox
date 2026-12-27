@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_weapon_data"]
+[ext_resource type="AudioStream" path="res://assets/audio/ak47_shoot.wav" id="2_sfx_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_out.wav" id="3_sfx_reload"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_mag_in.wav" id="4_sfx_mag_in"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload_bolt.wav" id="5_sfx_bolt"]
+[ext_resource type="AudioStream" path="res://assets/audio/equip.wav" id="6_sfx_equip"]
+[ext_resource type="AudioStream" path="res://assets/audio/empty_click.wav" id="7_sfx_empty"]
+[ext_resource type="PackedScene" path="res://assets/weapons/fps_pack/Fps Rig AKM/FpsAKM.fbx" id="8_model"]
+[ext_resource type="PackedScene" path="res://assets/weapons/fps_pack/AKM/AKM.fbx" id="9_drop"]
+[ext_resource type="Mesh" path="res://assets/weapons/fps_pack/7.62x39mm/7.62x39mm.obj" id="10_shell"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/ak47/albedo.png" id="11_albedo"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/ak47/normal.png" id="12_normal"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/ak47/roughness.png" id="13_rough"]
+[ext_resource type="Texture2D" path="res://assets/weapons/pbr/ak47/metallic.png" id="14_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ak47"]
+albedo_texture = ExtResource("11_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("14_metal")
+roughness_texture = ExtResource("13_rough")
+normal_enabled = true
+normal_scale = 0.75
+normal_texture = ExtResource("12_normal")
+uv1_scale = Vector3(2.0, 2.0, 2.0)
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_weapon_data")
+weapon_name = "AK-47"
+slot_category = 0
+damage = 36.0
+heavy_damage = 36.0
+fire_rate = 10.0
+is_automatic = true
+mag_size = 30
+reserve_ammo = 90
+reload_time = 2.2
+recoil_pattern = Array[Vector2]([Vector2(0, 0.45), Vector2(0.08, 1.15), Vector2(-0.12, 1.35), Vector2(0.15, 1.45), Vector2(-0.2, 1.4), Vector2(0.25, 1.25), Vector2(-0.35, 1.05), Vector2(0.55, 0.85), Vector2(1.15, 0.55), Vector2(1.35, 0.35), Vector2(0.95, 0.25), Vector2(-1.1, 0.2), Vector2(-1.65, 0.25), Vector2(-1.85, 0.2), Vector2(-1.35, 0.18), Vector2(0.85, 0.22), Vector2(1.6, 0.25), Vector2(1.75, 0.2), Vector2(1.2, 0.15), Vector2(-0.95, 0.2), Vector2(-1.55, 0.22), Vector2(-1.65, 0.18), Vector2(-0.9, 0.15), Vector2(1.15, 0.2), Vector2(1.65, 0.22), Vector2(1.3, 0.18), Vector2(-1.15, 0.2), Vector2(-1.7, 0.22), Vector2(-1.25, 0.15), Vector2(0.8, 0.15)])
+move_inaccuracy = 0.012
+base_spread = 0.0018
+recoil_recovery_speed = 8.0
+armor_penetration = 0.775
+skin_material = SubResource("StandardMaterial3D_ak47")
+price = 2700
+kill_reward = 300
+can_scope = false
+is_melee = false
+is_grenade = false
+infinite_ammo = false
+raycast_range = 250.0
+move_speed_multiplier = 1.0
+model_scene = ExtResource("8_model")
+model_position_offset = Vector3(-0.1, 0.02, 0.14)
+model_rotation_offset = Vector3(0, 90, 0)
+model_scale = Vector3(0.045, 0.045, 0.045)
+override_skin = false
+muzzle_offset = Vector3(-0.024, 0.092, -0.418)
+drop_model_scene = ExtResource("9_drop")
+drop_model_scale = Vector3(0.13, 0.13, 0.13)
+eject_shells = true
+shell_mesh = ExtResource("10_shell")
+shell_scale = 0.08
+procedural_style = "rifle"
+is_pistol = false
+sfx_shoot = ExtResource("2_sfx_shoot")
+sfx_reload = ExtResource("3_sfx_reload")
+sfx_reload_mag_in = ExtResource("4_sfx_mag_in")
+sfx_reload_bolt = ExtResource("5_sfx_bolt")
+sfx_equip = ExtResource("6_sfx_equip")
+sfx_empty = ExtResource("7_sfx_empty")
